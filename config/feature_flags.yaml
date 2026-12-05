@@ -27,7 +27,7 @@ mx_skills:
   enabled: true
   api_key_env: MX_APIKEY
 
-# 交易 / 行情 / 妙想 MCP 接入（v0.1.5–0.1.6 新增，默认全部关闭，详见 TRADER_MCP.md）
+# 交易 / 行情 / 妙想 MCP 接入（既往版本新增，默认全部关闭，详见 TRADER_MCP.md）
 # 唯一实盘执行类（操盘手）为东方财富 EMTL；东方财富妙想为数据+模拟交易（模拟盘，非实盘）；
 # 腾讯自选股 westock-mcp / 通达信 tdx-mcp 为数据/行情类，用户可接入自己账号查看自选股，无执行能力。
 trader_mcp:

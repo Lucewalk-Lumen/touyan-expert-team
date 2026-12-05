@@ -8,7 +8,6 @@ description_zh: A股量化 AkShare 数据技能。用于通过 AkShare 获取 A 
 description_en: "A-share quantitative data skill powered by AkShare: realtime quotes, historical K-line, dragon-tiger list, sectors, capital flows, margin trading and financials. Validate code, date, fields and units before stating any definite number; return 'no verifiable data' when validation fails."
 version: 1.0.0
 author: Community / AkShare
-source: https://clawhub.ai/skills/akshare-stock
 ---
 
 # akshare-stock

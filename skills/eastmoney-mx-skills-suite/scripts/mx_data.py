@@ -7,10 +7,21 @@ import os
 import sys
 import json
 import re
-import pandas as pd
 import requests
 from pathlib import Path
 from typing import Dict, List, Optional, Any, Tuple
+
+# 默认输出目录（跨平台用户目录）
+DEFAULT_OUTPUT_DIR = os.path.expanduser('~/.workbuddy/data/mx-output')
+
+def _load_pandas():
+    """惰性加载 pandas（Excel 写出依赖）；缺失时输出结构化失败并退出，不抛裸 traceback。"""
+    try:
+        import pandas as pd
+    except ImportError:
+        print("[FAIL] 缺少 pandas/openpyxl 依赖，无法写出 Excel 文件；请先执行 pip install -r requirements.txt（安装说明见本技能 README）", file=sys.stderr)
+        sys.exit(1)
+    return pd
 
 def safe_filename(s: str, max_len: int = 80) -> str:
     """Convert query string to safe filename """
@@ -299,6 +310,7 @@ class MXData:
         desc_path = output_dir / f"mx_data_{safe_name}_description.txt"
         
         # Write all tables to a single Excel file with multiple sheets
+        pd = _load_pandas()
         with pd.ExcelWriter(file_path, engine="openpyxl") as writer:
             for table in tables:
                 df = pd.DataFrame(table["rows"], columns=table["fieldnames"])
@@ -327,7 +339,7 @@ def main():
     """命令行入口 - 保持与 MX_FinData 一致的使用方式，输出 Excel 多 sheet"""
     if len(sys.argv) < 2:
         print(f"用法: {sys.argv[0]} \"查询问句\" [输出目录]")
-        print("默认输出目录: /root/.openclaw/workspace/mx_data/output/")
+        print(f"默认输出目录: {DEFAULT_OUTPUT_DIR}/")
         print("示例: python mx_data.py \"同花顺最近3年每天的最新价\"")
         sys.exit(1)
     
@@ -337,9 +349,12 @@ def main():
         output_dir = Path(sys.argv[-1])
     else:
         query = " ".join(sys.argv[1:])
-        # Default output to fixed directory
-        output_dir = Path("/root/.openclaw/workspace/mx_data/output")
+        # 默认输出到用户目录下的固定目录
+        output_dir = Path(DEFAULT_OUTPUT_DIR)
     
+    # Excel 写出依赖提前校验（缺 pandas 时在发起查询前即结构化失败，避免等待网络请求后才失败）
+    _load_pandas()
+
     # Ensure output directory exists
     output_dir.mkdir(parents=True, exist_ok=True)
     

@@ -2,7 +2,7 @@
 """
 妙想自选管理skill (mx_self_select)
 支持查询、添加、删除东方财富自选股
-统一输出到 /root/.openclaw/workspace/mx_data/output/
+统一输出到 ~/.workbuddy/data/mx-output/
 """
 
 import os
@@ -13,6 +13,9 @@ import requests
 import argparse
 from pathlib import Path
 from typing import Dict
+
+# 默认输出目录（跨平台用户目录）
+DEFAULT_OUTPUT_DIR = os.path.expanduser('~/.workbuddy/data/mx-output')
 
 # 接口配置
 QUERY_URL = "https://mkapi2.dfcfs.com/finskillshub/api/claw/self-select/get"
@@ -188,12 +191,12 @@ def main():
     parser = argparse.ArgumentParser(description="妙想自选管理工具 (mx_self_select)")
     parser.add_argument("command", nargs="?", help="命令: query/add/delete 或自然语言指令")
     parser.add_argument("stock", nargs="?", help="股票名称或代码（可选）")
-    parser.add_argument("--output-dir", dest="output_dir", help=f"输出目录，默认 {Path('/root/.openclaw/workspace/mx_data/output')}")
+    parser.add_argument("--output-dir", dest="output_dir", help=f"输出目录，默认 {DEFAULT_OUTPUT_DIR}")
     
     args = parser.parse_args()
     
-    # Default output directory
-    default_output = Path("/root/.openclaw/workspace/mx_data/output")
+    # 默认输出目录（用户目录下固定位置）
+    default_output = Path(DEFAULT_OUTPUT_DIR)
     output_dir = Path(args.output_dir) if args.output_dir else default_output
     output_dir.mkdir(parents=True, exist_ok=True)
     

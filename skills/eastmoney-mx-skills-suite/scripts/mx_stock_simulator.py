@@ -16,7 +16,7 @@ MX_APIKEY = os.environ.get('MX_APIKEY')
 MX_API_URL = os.environ.get('MX_API_URL', 'https://mkapi2.dfcfs.com/finskillshub')
 
 # 输出目录配置
-OUTPUT_DIR = '/root/.openclaw/workspace/mx_data/output'
+OUTPUT_DIR = os.path.expanduser('~/.workbuddy/data/mx-output')
 PREFIX = 'mx_stock_simulator_'
 
 def check_apikey():

@@ -4,7 +4,7 @@
 > 所有 agent 与取数型 skill（`astock-report`、`akshare-stock`、`akshare-finance-data`、`eastmoney-mx-skills-suite`、`mx-stocks-screener`、`kline-market-data`、`us-market-data`、`strategy-backtest`、`claw-stock` 等）均须遵守本契约。
 > 各 skill 内部的技能级副本（如 `skills/kline-candlestick-reader/references/DATA_GUARDRAILS.md`）为本契约的技能级细化，冲突以本文件为准。
 >
-> 制定依据：阶段 1 调研发现 G1（A 股财务数据幻觉率约 10%、协同幻觉相互放大）、G5（降级纪律不一致易静默回退/伪造）。
+> 制定依据：基于本团数据可靠性调研发现的问题（幻觉/静默回退等，详见下文各节）。
 
 ---
 
@@ -53,7 +53,7 @@ status ∈ { ok | partial | missing | unverified | error }
 
 ---
 
-## 4. 降级协议（P0 红线，对应 G5）
+## 4. 降级协议（P0 红线）
 
 当 `MX_APIKEY` 未配置或 AkShare / 东方财富接口不可用时：
 
@@ -63,7 +63,7 @@ status ∈ { ok | partial | missing | unverified | error }
    - （B）改用公开接口（东方财富公开 K 线 / `akshare-finance-data` 公开接口）+ 联网搜索的免凭证降级方案。
 3. **绝不**：静默回退、用旧缓存冒充实时、伪造数据、假装成功。
 
-> 反模式清单（门禁 `guardrail_gate.py` 会扫描）：`静默`、`伪造`、`补数`、`绕过守门脚本`、`用网页搜索冒充当前价`、`假装实时`、`无来源`。
+> 反模式清单（发布前按此清单人工自查，本包不随附自动门禁脚本）：`静默`、`伪造`、`补数`、`绕过守门脚本`、`用网页搜索冒充当前价`、`假装实时`、`无来源`。
 
 ---
 
@@ -81,7 +81,7 @@ status ∈ { ok | partial | missing | unverified | error }
 
 ---
 
-## 7. 美股取数补充口径（v0.1.7 新增，A 股口径之外的市场特例）
+## 7. 美股取数补充口径（A 股口径之外的市场特例）
 
 美股实时报价与 K 线统一走 `us-market-data` 的两个脚本（`fetch_us_quote.py` / `fetch_us_kline.py`），**status=ok 纪律与 A 股完全一致**，另有以下市场特例：
 

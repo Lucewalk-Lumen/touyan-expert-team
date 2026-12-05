@@ -7,9 +7,9 @@ AIGC:
     PropagateID: da1d07f8ff9f47ff37d09c3ee21782fa
     ReservedCode1: 304402204e39fb8eb3afcf670752e21e480e2d4a39187a96f6107e0d80008b7ba0af93cc02202856e89e2ab4e7a2cea17125bcf3457eb5f09e042b7f8fa4cbe082d1a5849324
     ReservedCode2: 304402205a2fed09754ef076dac72572505c8239b5e20ab5e1612196932fe8d16b56c0b802200f3b4c9f6d4da0cadda6e346fd9e7db4b240aadb0db0dcf886be27eafaecd05c
-description: A股报告生成与推送技能。触发方式：晨报（cron 08:00）、晚报（cron 20:00）、收盘小结（cron 15:00）、盘中预警（cron 每5分钟）、财经周末要闻（cron 周五20:00）、IPO周报（cron 周六09:00）。内置两套系统：①投资者情绪打分（6维度，满分100）②市场风险偏好（晚报）。所有行情与资金数据必须先取数再输出，缺失时不做AI补数。企业微信Webhook推送。
-description_zh: "A股报告生成与推送技能。触发方式：晨报（cron 08:00）、晚报（cron 20:00）、收盘小结（cron 15:00）、盘中预警（cron 每5分钟）、财经周末要闻（cron 周五20:00）、IPO周报（cron 周六09:00）。内置两套系统：①投资者情绪打分（6维度，满分100）②市场风险偏好（晚报）。所有行情与资金数据必须先取数再输出，缺失时不做AI补数。企业微信Webhook推送。"
-description_en: "A-share report generation and push skill: morning report (cron 08:00), evening report (cron 20:00), close summary (cron 15:00), intraday alerts (cron every 5 min), weekend financial news (cron Fri 20:00), IPO weekly (cron Sat 09:00). Built-in investor sentiment scoring (6 dimensions, 100 max) and market risk appetite (evening). All market and capital data must be fetched before output; no AI fill-in for missing data. Pushed via WeCom webhook."
+description: A股报告生成与推送技能。触发方式：晨报（cron 08:00）、晚报（cron 20:00）、收盘小结（cron 15:30）、盘中预警（cron 每5分钟）、财经周末要闻（cron 周日20:00）、IPO周报（cron 周六09:00）。内置两套系统：①投资者情绪打分（6维度，满分100）②市场风险偏好（晚报）。所有行情与资金数据必须先取数再输出，缺失时不做AI补数。企业微信Webhook推送。
+description_zh: "A股报告生成与推送技能。触发方式：晨报（cron 08:00）、晚报（cron 20:00）、收盘小结（cron 15:30）、盘中预警（cron 每5分钟）、财经周末要闻（cron 周日20:00）、IPO周报（cron 周六09:00）。内置两套系统：①投资者情绪打分（6维度，满分100）②市场风险偏好（晚报）。所有行情与资金数据必须先取数再输出，缺失时不做AI补数。企业微信Webhook推送。"
+description_en: "A-share report generation and push skill: morning report (cron 08:00), evening report (cron 20:00), close summary (cron 15:30), intraday alerts (cron every 5 min), weekend financial news (cron Sun 20:00), IPO weekly (cron Sat 09:00). Built-in investor sentiment scoring (6 dimensions, 100 max) and market risk appetite (evening). All market and capital data must be fetched before output; no AI fill-in for missing data. Pushed via WeCom webhook."
 version: 1.0.0
 author: Community
 name: astock-report
@@ -38,7 +38,7 @@ name: astock-report
 
 **两融余额占比预警**（晚报专用）：
 `两融余额占比 = 两融余额 / A股流通市值 × 100%`
->3.2% → ⚠️ 预警区（战略撤退） | >3.5% → 高危区（必须撤离）
+>3.2% → ⚠️ 预警区（风险加强观察） | >3.5% → 高危区（重点风险提示）
 
 ⚠️ **数据日期一致性原则（关键）**：
 - 两融余额、两融交易额：均为 T-1 日盘后更新，属昨日数据
@@ -143,12 +143,12 @@ name: astock-report
       点评：（2-3句）
     （共5-8条重要新闻）
 
-━━━ 明日操作建议 ━━━
-    ① 顺势而为：（方向+逻辑）
-    ② 超跌博弈：（板块+止损）
-    ③ 控制仓位：（仓位建议）
+━━━ 明日观察要点（研究参考，不构成投资建议或操作指令） ━━━
+    ① 顺势方向观察：（方向+逻辑，仅列观察方向与依据）
+    ② 超跌板块观察：（板块+风险提示，列关注条件，不给出止损位）
+    ③ 仓位风险提示：（当前市场环境下的仓位风险观察点与风险阈值提示）
 
-⚠️ 免责声明：仅供参考，不构成投资建议。
+⚠️ 免责声明：仅供参考，不构成投资建议或操作指令。
 ```
 
 ---
@@ -175,7 +175,7 @@ name: astock-report
 
 ━━━ 整体市场情绪研判 ━━━
     [综合一周量化指标变化趋势 + 财经要闻内容，给出做多/中性/偏空判断，5-8句，包含：
-    情绪指标总结 | 核心驱动因素 | 当前风险点 | 下周操作参考]
+    情绪指标总结 | 核心驱动因素 | 当前风险点 | 下周观察参考]
 
 ⚠️ 仅供参考，不构成投资建议。股市有风险，投资需谨慎。
 ```
@@ -184,10 +184,13 @@ name: astock-report
 
 ## 数据源（Python脚本实现，SKILL.md只描述逻辑）
 
+> **依赖安装**：`pip install -r ./skills/astock-report/scripts/requirements.txt`（akshare、requests、pandas）。
+>
 > ⚠️ **核心原则**：今日数据暂缺时，脚本返回 `None` 并在报告中标记暂缺；禁止用 AI 搜索、新闻摘要或模型推断补齐数值；禁止取昨日数据冒充今日实时数据。
 > 直接调用原始接口时，必须先检查时间、字段、分页、单位、口径、去重和异常值；任一项无法确认时不输出确定数字。
 > 交易日/T-1 延迟、代码歧义、复权口径、HTTP 200 但业务为空、默认排序非时间、分页漏数、单位错位和摘要不是原文，均按高危异常处理。
 > 比例、排名、评分、归因和趋势判断必须先确认参与字段日期、单位、口径、缺失处理、排序方向和去重口径；日期或口径不一致时暂不计算。
+> 涉及仓位/止损位/目标价的输出一律转写为观察与风险口径（组合层按 OUTPUT_CONTRACT.md §4.1「研究参考口径」执行）。
 
 | 数据项 | 正确来源 | 单位换算 |
 |--------|----------|---------|
@@ -233,7 +236,10 @@ name: astock-report
 ├── send_evening_report.py  # 晚报（数据驱动+打分）
 ├── send_intraday_alert.py  # 盘中预警
 ├── send_ipo_report.py      # IPO周报
-└── keys_loader.py          # Webhook URL读取
+├── common.py               # 推送公共模块（各推送脚本共用）
+├── keys_loader.py          # Webhook URL读取
+├── requirements.txt        # Python 依赖
+└── close_summary_prompt.txt # 收盘小结提示词模板
 ```
 
 Webhook Key 优先读环境变量 `WECOM_WEBHOOK_KEY`，回退 `keys/` 目录 ini 文件。

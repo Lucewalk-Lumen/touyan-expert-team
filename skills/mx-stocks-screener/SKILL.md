@@ -51,6 +51,8 @@ author: Community
 
 ## 快速开始
 
+> **依赖安装**：`pip install -r scripts/requirements.txt`（httpx，仅实际调用选股接口时需要）。
+
 ### 1. 命令行调用
 
 ```bash
@@ -59,8 +61,8 @@ python3 {baseDir}/scripts/get_data.py --query 股价大于100元，主力流入�
 
 **输出示例**
 ```
-CSV: /path/to/miaoxiang/mx_stocks_screener/mx_stocks_screener_9535fe18.csv
-描述: /path/to/miaoxiang/mx_stocks_screener/mx_stocks_screener_9535fe18_description.txt
+CSV: ~/.workbuddy/data/mx-output/miaoxiang/mx_stocks_screener_9535fe18.csv
+描述: ~/.workbuddy/data/mx-output/miaoxiang/mx_stocks_screener_9535fe18_description.txt
 行数: 42
 ```
 
@@ -82,7 +84,7 @@ async def main():
     result = await query_mx_stocks_screener(
         query="A股半导体板块市值前20",
         selectType="A股",
-        output_dir=Path("miaoxiang/mx_stocks_screener"),
+        output_dir=Path("~/.workbuddy/data/mx-output/miaoxiang").expanduser(),
     )
     if "error" in result:
         print(result["error"])
@@ -103,7 +105,7 @@ asyncio.run(main())
 
 | 变量                        | 说明                    | 默认 |
 |---------------------------|-----------------------|------|
-| `MX_STOCKS_SCREENER_OUTPUT_DIR` | CSV 与描述文件的输出目录（可选）    | `miaoxiang/mx_stocks_screener` |
+| `MX_STOCKS_SCREENER_OUTPUT_DIR` | CSV 与描述文件的输出目录（可选）    | `~/.workbuddy/data/mx-output/miaoxiang` |
 
 ## 常见问题
 

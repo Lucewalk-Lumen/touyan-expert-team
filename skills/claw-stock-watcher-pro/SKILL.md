@@ -81,6 +81,8 @@ This skill provides stock watchlist management and verified A-share performance 
 ### 安装
 运行 `scripts/install.sh` 脚本自动创建必要的目录结构。
 
+首次使用前需安装 Python 依赖：`pip install -r scripts/requirements.txt`。
+
 ### 卸载  
 运行 `scripts/uninstall.sh` 脚本完全移除所有相关文件。
 

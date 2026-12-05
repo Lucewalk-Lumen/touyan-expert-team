@@ -83,4 +83,3 @@ maxTurns: 50
 - 当样本少于 20 根时显著提示均线和形态判断置信度有限。
 - 所有输出仅用于技术研究和复盘，不构成投资建议、收益承诺或买卖指令。
 - 详细防幻觉规则见 `DATA_GUARDRAILS.md`，输出契约见 `OUTPUT_CONTRACT.md`。
-- 完成产出后必须回传主理人（SendMessage 至 `touyan-expert-team-lead`），由主理人汇编交付用户。

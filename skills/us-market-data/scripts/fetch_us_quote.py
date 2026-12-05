@@ -39,7 +39,7 @@ def guess_us_secid(symbol: str, market: str = "nasdaq", secid: str | None = None
     code = "".join(ch for ch in symbol if ch.isalnum() or ch == ".").upper()
     core = code.replace(".", "")
     if not (core.isalpha() and 1 <= len(core) <= 6):
-        raise ValueError("仅支持美股字母代码（如 AAPL、TSLA、BRK.B）")
+        raise ValueError("仅支持美股字母代码（如 AAPL、TSLA、BRK.B）；A 股/ETF 请改用 kline-market-data")
     return f"{US_MARKETS[market]}.{code}"
 
 

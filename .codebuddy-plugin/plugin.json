@@ -1,10 +1,10 @@
 {
   "name": "touyan-expert-team",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Investment Star-map Team covering hotspot scanning, deep company research, K-line technical review, portfolio strategy and event interpretation, with built-in data-reliability guardrails against hallucination.",
   "author": {
     "name": "Xing Bu",
-    "email": "347014200+Lucewalk@users.noreply.github.com"
+    "email": "buxing@gdufe.edu.cn"
   },
   "agents": [
     "./agents/touyan-expert-team-lead.md",

@@ -5,11 +5,6 @@ description_zh: 热点扫描与机会发现引擎。当用户不知道看什么�
 description_en: "Hotspot scanning and opportunity discovery engine. Triggered when the user doesn't know what to look at, wants to know market opportunities, or has no specific target. Based on triple verification of policy signals, capital signals and event catalysts, outputs 3-5 directions worth deep research."
 author: Community
 version: "1.0.0"
-metadata:
-  openclaw:
-    emoji: "🔥"
-    requires:
-      tools: ["web_search", "web_fetch"]
 ---
 
 # 热点扫描与机会发现引擎
@@ -51,14 +46,14 @@ metadata:
 
 ```bash
 # 板块资金流 TOP20
-python3 scripts/main.py sector-flow --sector_type industry --top 20
+python3 ./skills/akshare-finance-data/scripts/main.py sector-flow --sector_type industry --top 20
 
 # 北向资金近 10 日趋势
-python3 scripts/main.py north-flow --days 10
+python3 ./skills/akshare-finance-data/scripts/main.py north-flow --days 10
 
 # 涨停复盘（看连板/首板集中方向）
-python3 scripts/main.py zt-pool --date {latest_trade_date}
-python3 scripts/main.py strong-pool --date {latest_trade_date}
+python3 ./skills/akshare-finance-data/scripts/main.py zt-pool --date {latest_trade_date}
+python3 ./skills/akshare-finance-data/scripts/main.py strong-pool --date {latest_trade_date}
 ```
 
 ### Step 2：政策与事件扫描
@@ -150,7 +145,7 @@ python3 scripts/main.py strong-pool --date {latest_trade_date}
 | "XX标的分析下" | 个股深研 | claw-stock |
 | "做份XX的深度研报" | 公司深度研报 | company-deep-analysis |
 | "我有XX万，这几个方向怎么配" | 策略生成 | portfolio-strategy |
-| "盯一下这些方向的异动" | 下游联动 | 输出标的池 → 盯股助手 |
+| "盯一下这些方向的异动" | 下游联动 | 输出标的池 → stock-monitor-skill 监控 |
 
 ## 七、定时场景支持
 
@@ -166,3 +161,17 @@ python3 scripts/main.py strong-pool --date {latest_trade_date}
 3. "代表标的"只列明确属于该方向的公司，不猜测
 4. 数据缺失/接口失败时明确告知"该维度数据暂时无法获取"
 5. 历史数据不冒充当日数据，标注数据截至时间
+
+
+---
+
+## 增量约定（v1.0.1 吸收登记）
+
+> 规范全文见包根 `docs/absorbed-touyan-conventions.md`（v1.0.1 吸收登记），输出候选方向时先 Read 该文件。
+
+本节只补候选产出的显式化，不改上文三重信号验证、信号强度与代表标的的既有口径。
+
+1. **范围、排除规则、局限**：候选方向清单须显式给出筛选范围、排除规则与局限，不得只列方向不列边界。
+2. **验证计划**：方向性产出附可执行的验证计划或公开候选队列；无法验证的方向标「待确认」，不得写成已验证结论。
+3. **模型类结论**：若候选涉及模型 / 测算，须落在唯一权威假设区，情景逐一校验，并列出预测假设与研究基准日；未采用或无法复算的数字不得为丰富结论而展示。
+4. **纪律不变**：结论不承诺证券价格方向或投资收益；与 `DATA_GUARDRAILS.md`、`OUTPUT_CONTRACT.md` 冲突时以上文为准。

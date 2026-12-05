@@ -1,0 +1,5 @@
+# astock-report 依赖清单（Python 3）
+# 安装：pip install -r requirements.txt
+akshare>=1.14.0     # A股行情/资金/龙虎榜数据源（market_data_guard.py 等）
+requests>=2.31.0    # 企业微信 Webhook 推送（send_intraday_alert.py 等）
+pandas>=2.0.0       # 数据处理（send_ipo_report.py、market_data_guard.py）

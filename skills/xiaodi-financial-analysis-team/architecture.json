@@ -27,9 +27,6 @@
       "name": "行业研究员",
       "role": "产业链分析、机会挖掘",
       "icon": "🔬",
-      "model": {
-        "primary": "bailian/glm-5"
-      },
       "tools": {
         "allowlist": ["web_search", "web_fetch", "read", "write"]
       },
@@ -45,9 +42,6 @@
       "name": "投行专家",
       "role": "并购重组、IPO辅导",
       "icon": "🏦",
-      "model": {
-        "primary": "bailian/glm-5"
-      },
       "tools": {
         "allowlist": ["web_search", "web_fetch", "read", "write"]
       },
@@ -63,9 +57,6 @@
       "name": "市值管理助理",
       "role": "IR策略、资本运作",
       "icon": "📈",
-      "model": {
-        "primary": "bailian/glm-5"
-      },
       "tools": {
         "allowlist": ["web_search", "web_fetch", "read", "write"]
       },
@@ -81,9 +72,6 @@
       "name": "财富专员",
       "role": "资产配置、基金筛选",
       "icon": "💰",
-      "model": {
-        "primary": "bailian/glm-5"
-      },
       "tools": {
         "allowlist": ["web_search", "web_fetch", "read", "write"]
       },
@@ -99,9 +87,6 @@
       "name": "商机助理",
       "role": "交易信号、买卖时机",
       "icon": "🎯",
-      "model": {
-        "primary": "bailian/glm-5"
-      },
       "tools": {
         "allowlist": ["web_search", "web_fetch", "read", "write", "exec"]
       },
@@ -111,16 +96,12 @@
         "买卖时机判断",
         "止盈止损策略"
       ],
-      "scripts": ["stock_analysis.py"],
       "system_prompt": "agents/business-opportunity-analyst/system-prompt.md"
     },
     "corporate-sentiment-analyst": {
       "name": "舆情助理",
       "role": "舆情监测、风险预警",
       "icon": "📰",
-      "model": {
-        "primary": "bailian/glm-5"
-      },
       "tools": {
         "allowlist": ["web_search", "web_fetch", "read", "write"]
       },
@@ -236,9 +217,7 @@
   },
   "risk_management": {
     "disclaimer": "本团队提供的分析报告仅供参考，不构成投资建议。投资有风险，入市需谨慎。",
-    "max_position_pct": 30,
-    "stop_loss_pct": 8,
-    "take_profit_pct": 20
+    "risk_reference": "风险阈值以各技能输出模板的「研究参考」口径为准，不提供固定百分比参数"
   },
   "settings": {
     "default_market": "A股",

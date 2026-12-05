@@ -1,0 +1,4 @@
+# claw-stock-watcher-pro 依赖清单（Python 3）
+# 安装：pip install -r requirements.txt
+bs4>=0.0.2          # HTML 解析（add_stock.py 抓取行情页）
+requests>=2.31.0    # HTTP 请求（行情数据获取）

@@ -1,6 +1,6 @@
 # Stock Watcher Skill
 
-A standardized stock watchlist management skill for Clawdbot that provides clean, consistent functionality for tracking Chinese A-share stocks.
+A local watchlist-based stock tracking tool that provides clean, consistent functionality for monitoring Chinese A-share stocks.
 
 > 跨平台：文中命令统一 `python3`，Windows 上解释器名通常为 `python`。
 
@@ -86,7 +86,7 @@ Format: `stock_code|stock_name` (e.g., `600053|九鼎投资`)
 ### "Command not found" errors
 Ensure you have Python 3 and required packages installed:
 ```bash
-pip3 install requests beautifulsoup4
+pip3 install -r scripts/requirements.txt
 ```
 
 ### Network issues

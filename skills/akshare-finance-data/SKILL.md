@@ -1,13 +1,13 @@
 ---
 name: akshare-finance-data
-description: Retrieve structured A-share market data with AKShare, including leaderboard data, limit-up review data, and capital-flow data. Use this skill when workflows need factual market inputs, explicit fallback status, and no fabricated values. It works especially well in scheduled-task setups such as arkclaw templates.
+description: Retrieve structured A-share market data with AKShare, including leaderboard data, limit-up review data, and capital-flow data. Use this skill when workflows need factual market inputs, explicit fallback status, and no fabricated values. It works especially well when run from scheduled-task systems.
 description_zh: 用 AkShare 获取 A 股结构化行情数据（龙虎榜、涨停复盘、资金流等）。适用于需要事实性市场输入、明确降级状态、不编造数值的工作流，尤其适合定时任务场景。
-description_en: Retrieve structured A-share market data with AKShare, including leaderboard data, limit-up review data, and capital-flow data. Use this skill when workflows need factual market inputs, explicit fallback status, and no fabricated values. It works especially well in scheduled-task setups such as arkclaw templates.
+description_en: Retrieve structured A-share market data with AKShare, including leaderboard data, limit-up review data, and capital-flow data. Use this skill when workflows need factual market inputs, explicit fallback status, and no fabricated values. It works especially well when run from scheduled-task systems.
 author: Community
 version: 0.1.0
 ---
 
-# byted-util-akshare-finance-data
+# akshare-finance-data
 
 A-share market data skill built on AKShare.
 
@@ -25,7 +25,7 @@ Use this skill when an agent needs factual, structured A-share market data for s
 
 This skill is designed as a structured data provider. It can be used in many workflows, and works especially well in scheduled-task setups for recurring report generation, post-close review, card delivery, and structured archival.
 
-这是一个结构化数据获取 Skill；接入 arkclaw 等定时任务模版会更顺手。
+这是一个结构化数据获取 Skill；接入定时任务系统会更顺手。
 
 ## When To Use
 
@@ -105,7 +105,7 @@ python3 scripts/main.py report-zt --date 20260516
 python3 scripts/main.py report-capital
 ```
 
-用于获取报告类输入；接入 arkclaw 模版时会更方便。
+用于获取报告类输入；接入定时任务系统时会更方便。
 
 ## How To Use This Skill
 
@@ -181,7 +181,7 @@ All commands return structured JSON with:
 - Data is sourced from AKShare / Eastmoney.
 - Market data may be delayed.
 - Non-trading days fall back to the latest trading date for supported commands.
-- This skill fits well into scheduled-task systems such as arkclaw templates.
+- This skill fits well into scheduled-task systems.
 - Investment risk disclaimer: data is for reference only and does not constitute investment advice; investment decisions are at the user's own discretion.
 
 请注意：
@@ -189,5 +189,5 @@ All commands return structured JSON with:
 - 数据源为 AKShare / 东方财富，可能延迟
 - 非交易日会回退到最近交易日，仅适用于已支持的命令
 - 适合作为数据获取层使用
-- 接入 arkclaw 等定时任务系统时使用更顺手
+- 接入定时任务系统时使用更顺手
 - 投资风险提示：数据仅供参考，投资决策请自行判断，不构成投资建议

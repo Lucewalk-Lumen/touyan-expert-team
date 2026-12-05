@@ -20,7 +20,8 @@ EM_API_KEY = os.environ.get("EM_API_KEY", "").strip()
 
 
 TOOL_NAME = "股票基金筛选"
-DEFAULT_OUTPUT_DIR = Path.cwd() / "miaoxiang" / "mx_stocks_screener"
+# 默认输出目录：用户目录下的固定位置（跨平台，经 expanduser 展开）
+DEFAULT_OUTPUT_DIR = Path(os.path.expanduser("~/.workbuddy/data/mx-output/miaoxiang"))
 print('默认输出目录为：',DEFAULT_OUTPUT_DIR.absolute())
 # MCP 服务器地址
 MCP_URL = "https://ai-saas.eastmoney.com/proxy/b/mcp/tool/selectSecurity"
@@ -185,7 +186,7 @@ async def query_mx_stocks_screener(
     Args:
         query: 自然语言查询，如「股价大于1000元的股票」「港股科技龙头」「新能源板块」「白酒主题基金」
         selectType: 选股指定标的类型，格式：A股、港股、美股、基金、ETF、可转债、板块
-        output_dir: 保存 CSV 和描述文件的目录；默认 workspace/mx_stocks_screener
+        output_dir: 保存 CSV 和描述文件的目录；默认 ~/.workbuddy/data/mx-output/miaoxiang
 
     Returns:
         包含 csv_path, description_path, row_count, query，selectType；若失败则含 error。

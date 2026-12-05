@@ -5,11 +5,6 @@ description_zh: 行业/主题研究引擎。当用户提到“某行业值不值
 description_en: "Industry/theme research engine. Triggered by 'is this industry worth investing', 'research this concept/direction', 'sector analysis', 'value chain breakdown'. Covers 5 modules: policy review, value chain breakdown, capital verification, valuation comparison and catalyst identification."
 author: Community
 version: "1.0.0"
-metadata:
-  openclaw:
-    emoji: "🔬"
-    requires:
-      tools: ["web_search", "web_fetch"]
 ---
 
 # 行业/主题研究引擎
@@ -202,10 +197,10 @@ metadata:
 ━━━━━━━━━━━━━━━━━━━━
 
 📌 下一步你可以：
-1. 将推荐标的同步至盯股助手监控
+1. 将推荐标的加入 claw-stock-watcher-pro 自选股监控
 2. 对排名前3的标的做深度个股分析
 3. 对比其中几只做选股决策
-4. 另存为飞书文档长期跟踪
+4. 另存文档长期跟踪
 
 ⚠️ 以上分析仅供学习参考，不构成投资建议。数据来源：{数据来源列表}。市场有风险，投资需谨慎。
 ```
@@ -217,7 +212,7 @@ metadata:
 | "XX标的深入分析下" | 个股深研 | claw-stock |
 | "A和B选哪个" | 对比决策 | claw-stock × 2 |
 | "这个方向拉长看，做份深度研报" | 公司深度研报 | company-deep-analysis |
-| "加入盯股助手" | 下游联动 | 输出标的池格式 |
+| "加入自选股盯盘" | 下游联动 | claw-stock-watcher-pro（输出标的池格式） |
 | "帮我配个这个方向的组合" | 策略生成 | 本skill + claw-stock |
 
 ## 六、数据准确性约束
@@ -228,3 +223,17 @@ metadata:
 4. 产业链映射的公司需确认仍在上市交易状态
 5. 联网搜索仅用于政策文件和行业新闻，不用于精确数字
 6. 打分模型各因子的数据来源需分别标注
+
+
+---
+
+## 增量约定（v1.0.1 吸收登记）
+
+> 规范全文见包根 `docs/absorbed-touyan-conventions.md`（v1.0.1 吸收登记），涉及行业 / 细分 / 产业链优先级术语时先 Read 该文件。
+
+本节是**口径边界**，不改上文既有规则、阈值与脚本。
+
+1. **口径先行**：行业或细分范围、地域与时间口径、要支持的决策、研究视角、我方限制未确认前，不给细分优先级结论，也不得取证或计算。
+2. **数字五要素**：关键数字首次出现写明数据时间或统计截止期、地域、统计对象、单位；最近完整年度数据只作比较基准。
+3. **样本与反证**：不把企业样本写成全量市场或产业链事实；每项核心判断说明机制、对决策的意义与何种反证会改变判断；相关性不写成因果，推断不写成事实。
+4. **纪律不变**：与 `DATA_GUARDRAILS.md` 的数据守门冲突时以上文为准；口径未定或证据冲突一律降级，不用推测补齐。

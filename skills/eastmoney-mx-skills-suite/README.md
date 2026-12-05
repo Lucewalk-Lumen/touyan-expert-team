@@ -59,15 +59,15 @@ touyan-expert-team/skills/eastmoney-mx-skills-suite/
 ```
 
 若需单独使用，将 `eastmoney-mx-skills-suite` 文件夹复制到运行环境的 skills 目录（目录名即技能注册名 `eastmoney-mx-skills-suite`），完整路径示例：
-- Windows: `C:\Users\你的用户名\.workbuddy\plugins\marketplaces\my-experts\plugins\<包名>\skills\eastmoney-mx-skills-suite\`
-- macOS/Linux: `~/.workbuddy/plugins/marketplaces/my-experts/plugins/<包名>/skills/eastmoney-mx-skills-suite/`
+- Windows: `C:\Users\你的用户名\.workbuddy\plugins\marketplaces\<市场目录>\plugins\<包名>\skills\eastmoney-mx-skills-suite\`
+- macOS/Linux: `~/.workbuddy/plugins/marketplaces/<市场目录>/plugins/<包名>/skills/eastmoney-mx-skills-suite/`
 
 > 说明：旧版文档曾写 `~/.workbuddy/skills/mx-skills-suite/`，该路径为历史描述；当前统一以包内路径 `skills/eastmoney-mx-skills-suite/` 为准。
 
 ## 目录结构
 
 ```
-mx-skills-suite/
+eastmoney-mx-skills-suite/
 ├── SKILL.md                          # 主技能描述文件
 ├── README.md                         # 本文档
 ├── scripts/                          # 可执行脚本

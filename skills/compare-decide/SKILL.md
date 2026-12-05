@@ -5,11 +5,6 @@ description_zh: 对比决策引擎。当用户要在多只股票中做选择（�
 description_en: "Comparison decision engine. Triggered when the user must choose among multiple stocks ('A or B', 'which one', 'compare these'). Provides multi-dimensional comparison tables, differentiated logic analysis and time-horizon conclusions for evidence-based choices."
 author: Community
 version: "1.0.0"
-metadata:
-  openclaw:
-    emoji: "⚖️"
-    requires:
-      tools: ["web_search", "web_fetch"]
 ---
 
 # 对比决策引擎
@@ -100,6 +95,8 @@ metadata:
 | 追求性价比 | A/B | {简述} |
 | 分散配置（都要） | A:B = X:Y | {配比逻辑} |
 
+> 组合配置比例区间（如 A:B 配比）为研究参考口径，不构成投资建议或操作指令。
+
 ## 五、风险提示
 
 **选A的风险**：
@@ -115,11 +112,11 @@ metadata:
 
 📌 下一步你可以：
 1. 对选定标的做一份完整深度研报
-2. 将选定标的同步至盯股助手
+2. 将选定标的加入 claw-stock-watcher-pro 自选股
 3. 加入更多标的扩大对比范围
-4. 给出具体仓位配置建议
+4. 给出研究参考的配置思路（比例区间与风险阈值，标注非投资建议）
 
-⚠️ 以上对比仅供分析参考，不构成投资建议。投资决策请基于个人判断。
+⚠️ 以上对比为研究参考口径，不构成投资建议或操作指令。投资决策请基于个人判断。
 数据来源：{数据来源列表}。市场有风险，投资需谨慎。
 ```
 
@@ -139,6 +136,7 @@ metadata:
 4. 不对确定性做绝对判断（"一定比B好"），用比较级和前提条件表述
 5. 数据缺失时标注"暂无数据"，不影响已有维度的输出
 6. AI 判断与客观数据明确区隔
+7. 涉及仓位/止损位/目标价的输出一律转写为观察与风险口径（组合层按 OUTPUT_CONTRACT.md §4.1「研究参考口径」执行，逐处标注「研究参考，不构成投资建议或操作指令」）
 
 ## 六、与其他场景的联动
 
@@ -146,6 +144,6 @@ metadata:
 |---------|---------|------|
 | "选定了，做份深度研报" | 公司深度研报 | company-deep-analysis |
 | "怎么配比仓位" | 策略生成 | portfolio-strategy |
-| "加入盯股助手" | 下游联动 | 输出标的信息 |
+| "加入自选股盯盘" | 下游联动 | claw-stock-watcher-pro（输出标的信息） |
 | "再加一只XX进来比较" | 扩展对比 | 本 Skill 重新执行 |
 | "这个行业还有别的标的吗" | 行业研究 | industry-theme-research |

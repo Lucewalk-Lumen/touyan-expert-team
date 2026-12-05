@@ -5,11 +5,6 @@ description_zh: 公司深度研报生成引擎。当用户要求“深度研报�
 description_en: "Deep company research report engine. Triggered by requests like 'deep research report', 'pull X years of data', 'long-term holding analysis', 'systematically understand a company'. Covers 8 dimensions: financial overview, asset anatomy, change review, analyst views, future outlook, risk list, event calendar and industry benchmarking."
 author: Community
 version: "1.0.0"
-metadata:
-  openclaw:
-    emoji: "📋"
-    requires:
-      tools: ["web_search", "web_fetch"]
 ---
 
 # 公司深度研报生成引擎
@@ -120,7 +115,7 @@ metadata:
 - 核心看空逻辑
 - 主要分歧点
 
-**输出格式**：
+**输出格式**（以下为券商观点汇总，属第三方数据转述并逐项标注来源，非本包给出的目标价或评级建议；研究参考，不构成投资建议或操作指令）：
 ```
 分析师共识：
 • 覆盖券商数量：X 家
@@ -262,9 +257,9 @@ metadata:
 ━━━━━━━━━━━━━━━━━━━━
 
 📌 下一步你可以：
-1. 将该标的同步至盯股助手监控
+1. 将该标的加入 claw-stock-watcher-pro 自选股监控
 2. 对标公司也做一份同样的研报
-3. 另存为飞书文档长期跟踪
+3. 另存文档长期跟踪
 4. 设定季度自动更新
 5. 展开某个维度看更多细节
 

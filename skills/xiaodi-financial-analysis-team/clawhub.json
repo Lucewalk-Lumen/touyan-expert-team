@@ -18,19 +18,6 @@
     "舆情风险监控",
     "技术面分析"
   ],
-  "agents": {
-    "default": {
-      "model": {
-        "primary": "bailian/glm-5"
-      }
-    }
-  },
-  "scripts": {
-    "stock_analysis": {
-      "path": "scripts/stock_analysis.py",
-      "description": "股票分析器 - 基本面/技术面/舆情综合分析"
-    }
-  },
   "team_members": [
     {"id": "investment-advisor", "name": "投顾专家", "icon": "💼"},
     {"id": "industry-researcher", "name": "行业研究员", "icon": "🔬"},

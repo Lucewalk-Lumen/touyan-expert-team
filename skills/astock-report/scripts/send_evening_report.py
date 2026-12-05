@@ -521,9 +521,9 @@ def build_report(indices, data, today_str, ai_news=None, ai_action=None):
     else:
         lines += ["\n━━━ 财经要闻 ━━━", "暂未获取可追溯新闻来源，本段不输出推断内容。"]
     if ai_action:
-        lines.append("\n━━━ 明日操作建议 ━━━"); lines.extend(ai_action)
+        lines.append("\n━━━ 明日观察要点（研究参考，不构成投资建议或操作指令） ━━━"); lines.extend(ai_action)
     else:
-        lines += ["\n━━━ 明日操作建议 ━━━",
+        lines += ["\n━━━ 明日观察要点（研究参考，不构成投资建议或操作指令） ━━━",
                    "缺少可验证新闻和资金面数据，本次不输出具体操作建议。"]
     lines.append("\n免责声明：仅供参考，不构成投资建议。股市有风险，投资需谨慎。")
     return "\n".join(lines)

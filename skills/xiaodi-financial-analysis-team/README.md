@@ -54,5 +54,4 @@ For reference only. Not investment advice. Invest responsibly.
 ---
 
 **Version**: 2.0.0  
-**Author**: xiaodi  
-**Homepage**: https://clawhub.ai/skills/xiaodi-financial-analysis-team
+**Author**: xiaodi

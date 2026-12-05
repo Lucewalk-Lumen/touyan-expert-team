@@ -63,7 +63,7 @@ curl "https://emweb.securities.eastmoney.com/PC_HSF10/CompanySurvey/PageAjax?cod
 [新能源/科创板行业趋势]
 
 ## 三、交易信号（商机助理）
-[短期买卖机会评估]
+[短期量价结构与催化观察（研究参考）]
 
 ## 四、风险预警（企业舆情）
 [成分股风险提示]
@@ -72,7 +72,7 @@ curl "https://emweb.securities.eastmoney.com/PC_HSF10/CompanySurvey/PageAjax?cod
 [配置建议]
 
 ## 六、综合建议（投顾专家）
-[最终操作建议]
+[最终研究结论（研究参考，不构成操作指令）]
 
 ## ⚠️ 风险提示
 ```

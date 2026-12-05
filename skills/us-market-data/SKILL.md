@@ -25,7 +25,7 @@ author: Xing Bu
 涉及美股当前价、涨跌幅、成交量、成交额时，必须先调用：
 
 ```bash
-python3 ./skills/us-market-data/scripts/fetch_us_quote.py AAPL --json 2>/dev/null || python3 ./skills/us-market-data/scripts/fetch_us_quote.py AAPL
+python3 ./skills/us-market-data/scripts/fetch_us_quote.py AAPL
 ```
 
 > Windows 上将 `python3` 换成 `python`。脚本默认输出 JSON 摘要（无需 `--json` 参数，`--strict` 仅在调试时要求非零退出码）。

@@ -1,0 +1,4 @@
+# stock-monitor-skill 依赖清单（Python 3）
+# 安装：pip install -r requirements.txt
+akshare>=1.14.0     # A股行情数据源（monitor.py、analyser.py 惰性导入）
+requests>=2.31.0    # 行情请求（monitor.py）

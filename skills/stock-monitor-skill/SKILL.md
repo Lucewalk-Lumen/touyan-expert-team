@@ -72,9 +72,11 @@ author: Community
 
 ## 🚀 运行方式
 
+> **依赖安装**：`pip install -r scripts/requirements.txt`（akshare、requests）。
+
 ### 后台常驻进程
 ```bash
-cd ~/workspace/skills/stock-monitor/scripts
+cd ./skills/stock-monitor-skill/scripts
 ./control.sh start    # 启动
 ./control.sh status   # 查看状态
 ./control.sh log      # 查看日志
@@ -144,14 +146,15 @@ cd ~/workspace/skills/stock-monitor/scripts
 
 ## 🛠️ 文件结构
 ```
-stock-monitor/
+stock-monitor-skill/
 ├── SKILL.md                    # 本文档
-├── RULE_REVIEW_REPORT.md       # 规则审核报告
 └── scripts/
     ├── monitor.py              # 核心监控 (7大规则)
     ├── monitor_daemon.py       # 后台常驻进程
     ├── analyser.py             # 智能分析引擎
-    └── control.sh              # 一键控制脚本
+    ├── control.sh              # 一键控制脚本
+    ├── test_suite.py           # 自测脚本
+    └── requirements.txt        # Python 依赖
 ```
 
 ## ⚙️ 自定义配置

@@ -70,7 +70,7 @@
 }
 ```
 
-> 连接状态下取数必须且只能调用 `data_*` Tool；未连接时降级到 AkShare / 公开接口 / 联网搜索（详见 `westock-data` 技能约束）。
+> 连接状态下取数必须且只能调用 `data_*` Tool；未连接时降级到 AkShare / 公开接口 / 联网搜索（降级纪律见 DATA_GUARDRAILS.md §4）。
 
 ### 1.4 东方财富妙想 MCP（数据 + 模拟交易）标准接入配置
 
@@ -113,7 +113,7 @@
 | 执行禁区 | 仅 EMTL 含执行工具；调用 `create_order`/`cancel_order` 前必须 `draft`→`confirm` 双阶段且人工确认 |
 | 非建议边界 | 遵守 `compliance.noInvestmentAdviceGuarantee`：输出仍只作研究参考，禁止"必涨/必跌/满仓买入"等确定性诱导 |
 | 溯源四要素 | 所有经 MCP 取数须标注 来源 + 取数时间 + 校验状态(status) + 置信度（见 `OUTPUT_CONTRACT.md`） |
-| 合规约束 | 必须保留 `dataGuardrailsEnabled` 与 `noInvestmentAdviceGuarantee`；过 `guardrail_gate.py` |
+| 合规约束 | 必须保留 `dataGuardrailsEnabled` 与 `noInvestmentAdviceGuarantee`；发布前按反模式清单人工自查（见 `DATA_GUARDRAILS.md`） |
 | 跨成员中继 | 与既有 `through-lead` 拓扑一致：worker 不直连 MCP 执行；所有 MCP 取数/拟单经主理人（lead）中转汇编 |
 
 ---
@@ -123,7 +123,7 @@
 ### 4.1 东方财富 EMTL（执行类，默认关）
 `query_asset_and_position` · `query_orders` · `query_trades` · `query_history_orders` · `query_history_trades` · `query_funds_flow` · `query_abbrs` · `create_order` · `cancel_order`
 
-> 以上工具清单经官方 README 核验（https://github.com/zsmatrix62/emtl-mcp，2026-10-15 crawler 直取）：`query_abbrs` 用于查询 API 响应中缩写字段的中文名与英文描述（如 `Zqdm`=证券代码）；历史版本曾误列 `get_last_price`（官方无此工具），已于 v0.1.7 修正。
+> 以上工具清单经官方 README 核验（https://github.com/zsmatrix62/emtl-mcp，2026-10-15 crawler 直取）：`query_abbrs` 用于查询 API 响应中缩写字段的中文名与英文描述（如 `Zqdm`=证券代码）；历史版本曾误列 `get_last_price`（官方无此工具），已于 emtl-mcp v0.1.7 修正。
 
 ### 4.2 腾讯自选股 westock-mcp（数据/连接器）
 `data_*` 系列：行情 / K线 / 财报 / 资金 / 技术指标 / 板块成份 / 宏观 / 新闻公告 / 自选管理（`portfolio_*`）。
